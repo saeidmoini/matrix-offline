@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: postgres@sha256:97ff59a4e30e08d1c11bdcd9455e7832368c0572b576c9092cde2df4ae5552a3
+    pull_policy: never
+    container_name: matrix-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: synapse
+      POSTGRES_USER: synapse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C --lc-collate=C --lc-ctype=C"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    networks:
+      - matrix
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synapse -d synapse"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  synapse:
+    image: matrixdotorg/synapse@sha256:657cfa115c71701d188f227feb9d1c0fcd2213b26fcc1afd6c647ba333582634
+    pull_policy: never
+    container_name: matrix-synapse
+    restart: unless-stopped
+    environment:
+      SYNAPSE_CONFIG_PATH: /data/homeserver.yaml
+      TZ: UTC
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./data/synapse:/data
+      - ./config/synapse/homeserver.yaml:/data/homeserver.yaml:ro
+    networks:
+      - matrix
+
+  element:
+    image: vectorim/element-web@sha256:827ae9ebea5ec0eeb487660f4f04e5789b666667f17a0d63b5c0e4ad8b9b9ca1
+    pull_policy: never
+    container_name: matrix-element
+    restart: unless-stopped
+    volumes:
+      - ./config/element/config.json:/app/config.json:ro
+      - ./config/element/config.chat.irani-site.ir.json:/app/config.chat.irani-site.ir.json:ro
+      - ./config/element/fonts:/app/fonts:ro
+    networks:
+      - matrix
+
+  nginx:
+    image: nginx@sha256:15e96e59aa3b0aada3a121296e3bce117721f42d88f5f64217ef4b18f458c6ab
+    pull_policy: never
+    container_name: matrix-nginx
+    restart: unless-stopped
+    depends_on:
+      - synapse
+      - element
+    ports:
+      - "8080:80"
+    volumes:
+      - ./config/nginx/matrix.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./config/.well-known:/var/www/well-known:ro
+    networks:
+      - matrix
+
+networks:
+  matrix:
+    name: matrix

@@ -1,0 +1,6 @@
+{
+  "m.homeserver": {
+    "base_url": "https://chat.irani-site.ir",
+    "server_name": "chat.irani-site.ir"
+  }
+}

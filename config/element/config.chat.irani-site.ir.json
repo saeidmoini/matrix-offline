@@ -1,0 +1,47 @@
+{
+  "default_server_config": {
+    "m.homeserver": {
+      "base_url": "https://chat.irani-site.ir",
+      "server_name": "chat.irani-site.ir"
+    }
+  },
+  "default_server_name": "chat.irani-site.ir",
+  "disable_custom_urls": true,
+  "disable_3pid_login": true,
+  "disable_guests": true,
+  "disable_login_language_selector": false,
+  "integrations_ui_url": "",
+  "integrations_rest_url": "",
+  "integrations_widgets_urls": [],
+  "map_style_url": "",
+  "jitsi": { "preferredDomain": "" },
+  "brand": "Family Matrix",
+  "default_country_code": "IR",
+  "default_theme": "custom-Vazirmatn",
+  "setting_defaults": {
+    "custom_themes": [
+      {
+        "name": "Vazirmatn",
+        "is_dark": false,
+        "fonts": {
+          "faces": [
+            {
+              "font-family": "Vazirmatn",
+              "src": [{ "url": "/fonts/Vazirmatn-Regular.woff2", "format": "woff2" }]
+            },
+            {
+              "font-family": "Vazirmatn",
+              "src": [{ "url": "/fonts/Vazirmatn-Medium.woff2", "format": "woff2" }]
+            },
+            {
+              "font-family": "Vazirmatn",
+              "src": [{ "url": "/fonts/Vazirmatn-Bold.woff2", "format": "woff2" }]
+            }
+          ],
+          "general": "Vazirmatn, \"Vazir\", \"IRANSans\", \"Noto Sans Arabic\", Tahoma, \"Segoe UI\", sans-serif",
+          "monospace": "Vazirmatn, \"Vazir\", \"IRANSans\", \"Noto Sans Mono\", Consolas, monospace"
+        }
+      }
+    ]
+  }
+}

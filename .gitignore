@@ -1,0 +1,6 @@
+.env
+/data/
+/backups/
+config/synapse/homeserver.yaml
+images/
+*.tgz
